@@ -27,7 +27,7 @@ cd quassel-qt6
 
 * The install folder defaults to `~/.local`, binaries in `~/.local/bin`. No root needed.
 * `sudo` is used for the install step only when the folder isn't writable, e.g. `/opt/quassel-qt6`.
-* Each script uses its own build folder (`build-client/`, `build-core/`), so their options never mix.
+* Each script uses its own build folder (`client-build/`, `core-build/`), so their options never mix.
 * The scripts fetch the translations submodule (`po/`) if it's missing and use Ninja when installed.
 * `build-client.sh` adds a menu entry, *Quassel IRC (Qt 6)*, pointing at the new binary, so a distro
   Qt 5 client isn't started by mistake.
