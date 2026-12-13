@@ -19,7 +19,7 @@ the client, **both** need both (negotiated with feature flags, off otherwise).
   PLAIN. PLAIN handles non-Latin characters.
 * **History gap fill**: after downtime the core asks servers with `draft/chathistory` for missed
   messages on rejoin (UnrealIRCd: channels with `+H`).
-* **Bot badge** (IRCv3 bot mode): bots get a small `BOT` label after their nick in the nick list and a "Bot" row in nick and query tooltips. Detected from the `bot` message tag and WHO flags, stored as the server's `BOT=` user mode, so no protocol change: older clients just show the mode letter.
+* **Bot badge** (IRCv3 bot mode): bots get a small `BOT` label after their nick in the nick list and a "Bot" row in nick and query tooltips. Detected from WHO (also for people who join later) and from the `bot` message tag when it isn't stripped by a bouncer; stored as the server's `BOT=` user mode, so no protocol change: older clients just show the mode letter.
 * **MONITOR** (online/offline notifications), on servers that support it. Nothing is watched automatically: you choose who.
   * Right-click a nick → **Monitor → Watch Online Status**; right-click a network → **Monitor** → Show Watch List, Add Nick…, Remove Nick…, Clear All…
   * Or type `/monitor +nick[,nick]`, `/monitor -nick`, `/monitor` (show the list with who's online), `/monitor clear`.
@@ -57,6 +57,7 @@ the client, **both** need both (negotiated with feature flags, off otherwise).
   (*Settings → Interface → Chat View*); long nicks keep their `<>` brackets when faded.
 * "Sort alphabetically" no longer drifts out of order.
 * *Mark as Read* for chats, networks, and everything (*View → Mark All Chats as Read*).
+* No raw `%1` in WHOIS replies on English systems: upstream's out-of-date British English translation is no longer loaded.
 * Redirected notices are no longer shown twice in the current chat (an upstream bug).
 * Colour emoji (thanks to Qt 6).
 * [Themes](Themes).
