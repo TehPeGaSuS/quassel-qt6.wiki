@@ -24,6 +24,7 @@ the client, **both** need both (negotiated with feature flags, off otherwise).
 * **WeeChat-style chat lines**: consecutive messages from the same sender show the nick only once, with a `├`/`└` connector on the following lines (a group's avatar is two lines tall), and a thin line separates nicks from messages. Both can be turned off in Settings → Interface → Chat View.
 * **Per-user IP addresses** (core): each user connects to IRC from their own address in a routed range, like soju's `upstream-user-ip`, plus an optional IPv6-only mode with exempt users. See [Per-user IP addresses](Per-User-IP).
 * File upload errors are shown in a popup.
+* What you send is never stuck behind the core's own requests: after connecting, the core's automatic MODE, WHO, avatar and history lookups wait in a separate queue and go out only when you're not sending. Flood protection is unchanged.
 * **MONITOR** (online/offline notifications), on servers that support it. Nothing is watched automatically: you choose who.
   * Right-click a nick → **Monitor → Watch Online Status**; right-click a network → **Monitor** → Show Watch List, Add Nick…, Remove Nick…, Clear All…
   * Or type `/monitor +nick[,nick]`, `/monitor -nick`, `/monitor` (show the list with who's online), `/monitor clear`.
