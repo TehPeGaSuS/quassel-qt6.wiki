@@ -32,8 +32,13 @@ Use `--list-users` to see each user's ID, and so their address.
 The core binds to addresses that aren't configured on any network interface, so the host needs
 two things. In the examples, `2001:db8:1234:5678::/96` stands for your range.
 
-1. **Your provider or router must route the range to this host.** A typical VPS gets a /64, so any
-   smaller range inside it works.
+1. **The range must reach this host.** There are two cases:
+   * **Routed** to the host (e.g. a home router that delegates extra /64s to a next hop, like the
+     Freebox): use the whole prefix. Don't put it on a network interface, only the local route below.
+     Make sure nothing else on the host (a Docker network, for example) uses the same prefix.
+   * **On-link** (typical VPS: the provider's router asks for each address with NDP): keep the /64 on
+     the interface as the provider set it up, and give the core a smaller range inside it (e.g. a
+     /96) with the local route below.
 
 2. **Allow binding to addresses that aren't configured on an interface:**
 
@@ -68,13 +73,27 @@ two things. In the examples, `2001:db8:1234:5678::/96` stands for your range.
    sudo systemctl enable --now local-route.service
    ```
 
-4. **Check it works** before starting the core, with an address from the range:
+4. **Check it works** before starting the core. `curl --interface` isn't a reliable test: when the
+   address isn't configured on an interface, some curl versions quietly use the normal address. This
+   does exactly what the core does (bind, then connect):
 
    ```
-   curl -6 --interface 2001:db8:1234:5678::42 https://ifconfig.co
+   python3 - <<'PY'
+   import socket
+   s = socket.socket(socket.AF_INET6)
+   s.bind(("2001:db8:1234:5678::42", 0))
+   s.connect(("ifconfig.co", 80, 0, 0))
+   req = b"GET / HTTP/1.0\r\nHost: ifconfig.co\r\n"
+   req += b"User-Agent: curl\r\n\r\n"
+   s.send(req)
+   print(s.recv(4096).decode().split("\r\n\r\n")[-1])
+   PY
    ```
 
-   It should print `2001:db8:1234:5678::42`.
+   It should print `2001:db8:1234:5678::42`. If it prints your normal address instead, something
+   rewrites the source address: look for `MASQUERADE` rules with `ip6tables -t nat -S` (Docker adds
+   them for IPv6 networks with NAT, and a Docker network using the same prefix takes it over). If it
+   hangs, replies to the range don't reach the host: check the router.
 
 5. **Start the core with the option**, e.g. in its systemd unit:
 
