@@ -16,6 +16,7 @@ top: in the core (IRCv3, backlog retention, admin tools) and in the desktop clie
 * **[Running the core](Running-the-Core)**: systemd unit, TLS certificate reload, moving from a Qt 5 core
 * **[Core options](Core-Options)**: backlog retention, empty private chats
 * **[Admin tools](Admin-Tools)**: managing users, statistics, log export from the command line
+* **[Per-user IP addresses](Per-User-IP)**: each user connects from their own IPv6 address; IPv6-only cores
 * **[Differences from upstream](Differences-from-Upstream)**: every fix and feature in this fork
 * **[Themes](Themes)**: the included stylesheets
 
