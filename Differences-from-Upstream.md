@@ -19,8 +19,13 @@ the client, **both** need both (negotiated with feature flags, off otherwise).
   PLAIN. PLAIN handles non-Latin characters.
 * **History gap fill**: after downtime the core asks servers with `draft/chathistory` for missed
   messages on rejoin (UnrealIRCd: channels with `+H`).
-* **MONITOR**: query partners are watched; their online state is kept current and changes are noted in the query.
+* **MONITOR** (online/offline notifications), on servers that support it. Nothing is watched automatically: you choose who.
+  * Right-click a nick → **Monitor → Watch Online Status**; right-click a network → **Monitor** → Show Watch List, Add Nick…, Remove Nick…, Clear All…
+  * Or type `/monitor +nick[,nick]`, `/monitor -nick`, `/monitor` (show the list with who's online), `/monitor clear`.
+  * The watch list is stored in the core per network and shared by all your clients; the core sends it again after every reconnect.
+  * "nick is online/offline" appears in the query if you have one open, otherwise in the status buffer. Reconnecting doesn't repeat them.
 * **echo-message**: your messages appear as the server accepted them.
+* **Capabilities announced later** (`CAP NEW`, e.g. by ZNC once it reaches the server) are requested on their own, one request at a time, instead of restarting the negotiation; an unanswered request is given up after 30 seconds.
 * UnrealIRCd's hidden-oper `!` WHO flag is no longer mistaken for a channel prefix.
 
 ## Storage and administration (core)
@@ -33,6 +38,10 @@ the client, **both** need both (negotiated with feature flags, off otherwise).
 * **Mute** a chat: no notifications, no unread state; stored in the core.
 * **Per-chat filters** ("hide joins/parts…"), the default filter and where notices/errors are shown
   are stored in the core. Existing local filters are uploaded on first connection.
+* **Log exports**, like IRCCloud's: the core builds a `.tar.gz` of your logs in the background (one chat,
+  a network or everything, optionally a date range); you download it from any client through the normal
+  connection, no extra port. **File → Log Exports...** or right-click a chat/network → **Export Log(s)...**.
+  See [Core options](Core-Options#log-exports) for the admin limits.
 
 ## Desktop client
 

@@ -35,6 +35,22 @@ To run it once right away instead of waiting, see `--purge-now` in [Admin tools]
 * With `--backlog-keep-min` above 0, retention never empties a chat, so this mostly removes queries
   that never had a message. Use `--backlog-keep-min 0` to let old queries empty out completely.
 
+## Log exports
+
+Users can have the core build log exports in the background and download them from the client
+(**File → Log Exports...**, or right-click a chat/network → **Export Log(s)...**).
+
+| Option | Environment | What it does |
+|---|---|---|
+| `--disable-log-export` | `QUASSEL_DISABLE_LOG_EXPORT=1` | Don't let users build exports. |
+| `--log-export-keep-days <days>` | `QUASSEL_LOG_EXPORT_KEEP_DAYS` | Delete finished exports after this many days (default 7). |
+| `--log-export-max-mb <MB>` | `QUASSEL_LOG_EXPORT_MAX_MB` | Space each user's exports may use (default 2048). |
+
+* Exports are kept in `<configdir>/exports/<user id>/` as `.tar.gz` files with one plain-text `.log`
+  per chat, in the same format as `--export-logs`.
+* One export runs at a time per user, in its own low-priority thread, so IRC isn't slowed down.
+* An export interrupted by a core restart is marked as failed and its partial file removed.
+
 ## Unchanged upstream options
 
 Everything else (`--listen`, `--port`, `--require-ssl`, `--ident-daemon`, `--select-backend`, …) works
