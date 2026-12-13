@@ -43,6 +43,13 @@ the client, **both** need both (negotiated with feature flags, off otherwise).
   a network or everything, optionally a date range); you download it from any client through the normal
   connection, no extra port. **File → Log Exports...** or right-click a chat/network → **Export Log(s)...**.
   See [Core options](Core-Options#log-exports) for the admin limits.
+* **Typing notifications** (IRCv3 `+typing`): "nick is typing…" above the input line, and others see
+  when you type in channels and queries. Both can be turned off in *Settings → Interface → Input Widget*.
+  Needs a server that allows the `typing` client tag (check `CLIENTTAGDENY` in its 005 lines).
+* **Search History** (*View → Search History...*, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd>): finds
+  text in messages, actions and notices across the whole history stored on the core, in one chat, one
+  network or everywhere, newest first. Double-click a match to open its chat. No database change: your
+  database stays usable by a stock Quassel core.
 
 ## Desktop client
 
@@ -53,3 +60,11 @@ the client, **both** need both (negotiated with feature flags, off otherwise).
 * Redirected notices are no longer shown twice in the current chat (an upstream bug).
 * Colour emoji (thanks to Qt 6).
 * [Themes](Themes).
+* **Link previews without WebEngine**: hovering a link shows a small card with the page title and
+  description, or the image itself. Off by default (the site sees your IP address): *Settings → Interface →
+  Chat View*. Downloads are size-limited and local network addresses are never fetched.
+* **File uploads** to a file host: drop files on the input line, paste an image, or use the paperclip
+  button; the link lands in the input line. Presets: 0x0.st, catbox.moe, Litterbox (24 h), Uguu (3 h),
+  plus *Custom* for any host that works with `curl -F file=@picture.png https://host/` (form field,
+  extra fields, headers, plain or JSON reply). Off until you pick a host in *Settings → Interface → File
+  Upload*, which also has a test button. Asks before uploading pasted or dropped files.
