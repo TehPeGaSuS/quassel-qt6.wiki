@@ -70,7 +70,7 @@ the client, **both** need both (negotiated with feature flags, off otherwise).
   description, or the image itself. Off by default (the site sees your IP address): *Settings → Interface →
   Chat View*. Downloads are size-limited and local network addresses are never fetched.
 * **File uploads** to a file host: drop files on the input line, paste an image, or use the paperclip
-  button; the link lands in the input line. Presets: 0x0.st, catbox.moe, Litterbox (24 h), Uguu (3 h),
+  button; the link lands in the input line. Presets: catbox.moe, Litterbox (24 h), Uguu (3 h),
   plus *Custom* for any host that works with `curl -F file=@picture.png https://host/` (form field,
   extra fields, headers, plain or JSON reply). Off until you pick a host in *Settings → Interface → File
   Upload*, which also has a test button. Asks before uploading pasted or dropped files.
