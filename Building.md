@@ -16,6 +16,11 @@ sudo apt install build-essential cmake ninja-build git \
 * `libkf6sonnet-dev`: spell checking, client only.
 * `libqca-qt6-dev`: Blowfish/DH1080 channel encryption, optional.
 
+> [!NOTE]
+> The core finds its database drivers at runtime: without `libqt6sql6-sqlite`
+> or `libqt6sql6-psql` installed it simply won't offer that database at setup
+> (no error).
+
 ## Building
 
 ```sh
