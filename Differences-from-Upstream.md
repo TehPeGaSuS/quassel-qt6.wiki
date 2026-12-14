@@ -44,6 +44,10 @@ the client, **both** need both (negotiated with feature flags, off otherwise).
 * **Mute** a chat: no notifications, no unread state; stored in the core.
 * **Per-chat filters** ("hide joins/parts…"), the default filter and where notices/errors are shown
   are stored in the core. Existing local filters are uploaded on first connection.
+* **Show filtered messages for now** (client only, like WeeChat's `Alt+-`): the filter button on the
+  topic bar, **View → Show Filtered Messages in This Chat** or `Alt+-` shows the hidden types in the
+  current chat until toggled again or the client restarts. Not saved, not synced; QuasselPocket has the
+  same button in the chat toolbar.
 * **Log exports**, like IRCCloud's: the core builds a `.tar.gz` of your logs in the background (one chat,
   a network or everything, optionally a date range); you download it from any client through the normal
   connection, no extra port. **File → Log Exports...** or right-click a chat/network → **Export Log(s)...**.
