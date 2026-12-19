@@ -51,6 +51,10 @@ Users can have the core build log exports in the background and download them fr
 * One export runs at a time per user, in its own low-priority thread, so IRC isn't slowed down.
 * An export interrupted by a core restart is marked as failed and its partial file removed.
 
+## Avatar uploads
+
+`--avatar-dir` and `--avatar-url`: see **[Avatars](Avatars)**, including the web server setup.
+
 ## Per-user IP addresses
 
 `--upstream-user-ip`, `--upstream-ipv6-only` and `--upstream-ipv4-users`: see **[Per-user IP addresses](Per-User-IP)**, including the host setup.
